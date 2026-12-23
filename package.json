@@ -8,7 +8,11 @@
     "dev": "concurrently -k -n server,client \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
     "start": "npm start -w server",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "dev:api": "npx wrangler dev",
+    "deploy:api": "npx wrangler deploy",
+    "db:create": "npx wrangler d1 create room-booking",
+    "db:migrate": "npx wrangler d1 execute room-booking --remote --file=worker/schema.sql"
   },
   "devDependencies": { "concurrently": "^10.1.0" }
 }

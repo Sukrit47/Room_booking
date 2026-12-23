@@ -30,6 +30,46 @@ npm start
 
 เปิด http://localhost:3001 เซิร์ฟเวอร์เดียวให้บริการทั้งหน้าเว็บและ API
 
+## Deploy ด้วย Cloudflare Workers + D1
+
+Backend สำหรับ Cloudflare อยู่ในโฟลเดอร์ `worker` และใช้ D1 แทน SQLite ใน `server/data`.
+
+1. ติดตั้ง Wrangler และล็อกอิน
+
+```bash
+npm install
+npx wrangler login
+```
+
+2. สร้างฐานข้อมูล D1 แล้วนำ `database_id` ที่ได้ไปใส่ใน `wrangler.toml`
+
+```bash
+npm run db:create
+```
+
+3. สร้างตารางบน D1 และตั้งรหัสผ่านแอดมินเป็น secret
+
+```bash
+npm run db:migrate
+npx wrangler secret put ADMIN_PASSWORD
+```
+
+4. Deploy API
+
+```bash
+npm run deploy:api
+```
+
+5. Deploy Frontend ด้วย Cloudflare Pages โดยตั้งค่า:
+
+```text
+Build command: npm run build
+Build output directory: client/dist
+Environment variable: VITE_API_URL=https://room-booking-api.<บัญชี>.workers.dev
+```
+
+ถ้าใช้ custom domain ของ Pages ให้ตั้ง `FRONTEND_ORIGIN` เป็น URL นั้นใน Worker variables เพื่อเปิด CORS เฉพาะเว็บของคุณ
+
 ก่อนเปิดให้คนอื่นใช้:
 
 1. วางหลัง reverse proxy ที่มี HTTPS แล้วตั้ง `COOKIE_SECURE=true` และ `TRUST_PROXY=1`

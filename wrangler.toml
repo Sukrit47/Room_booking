@@ -1,0 +1,16 @@
+name = "room-booking-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-23"
+
+[vars]
+APP_TIMEZONE = "Asia/Bangkok"
+OPEN_TIME = "08:00"
+CLOSE_TIME = "18:00"
+MAX_DAYS_AHEAD = "90"
+ADMIN_EMAIL = "admin@example.com"
+ALLOWED_EMAIL_DOMAINS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "room-booking"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
