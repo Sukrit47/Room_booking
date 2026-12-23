@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anuphan';
+
+@theme {
+  --font-sans: 'Anuphan Variable', system-ui, sans-serif;
+  --color-ink: #14292a;
+  --color-quiet: #536866;
+  --color-line: #d3dcda;
+  --color-wall: #eaefee;
+  --color-pine: #12403a;
+  --color-pine-dark: #0b2e29;
+  --color-taken: #b9d3cc;
+  --color-mine: #f2b633;
+  --color-alert: #b3341f;
+}
+
+@layer base {
+  body { @apply bg-wall text-ink font-sans antialiased; }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(11 46 41 / 0.55); }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-medium whitespace-nowrap disabled:opacity-50;
+}
+@utility btn-primary { @apply bg-pine text-white hover:bg-pine-dark; }
+@utility btn-plain { @apply border border-line bg-white hover:border-pine; }
+@utility btn-danger { @apply text-alert hover:bg-alert/10; }
+@utility field {
+  @apply min-h-11 w-full rounded-md border border-[#8fa3a0] bg-white px-3 text-base;
+}
